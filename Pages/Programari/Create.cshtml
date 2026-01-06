@@ -1,0 +1,103 @@
+﻿@page
+@model Proiect_Salon.Pages.Programari.CreateModel
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+<h4>Programare</h4>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+
+        <form method="post">
+            <div asp-validation-summary="All" class="text-danger"></div>
+
+            <!-- Serviciu (alegi aici) -->
+            <div class="form-group mt-3">
+                <label>Serviciu</label>
+                <select asp-for="Programare.ServiciuId"
+                        class="form-control"
+                        asp-items="Model.Servicii"
+                        onchange="reloadWithParams()"
+                        id="serviciuSelect">
+                    <option value="">-- alege serviciu --</option>
+                </select>
+                <span asp-validation-for="Programare.ServiciuId" class="text-danger"></span>
+            </div>
+
+            <!-- Angajat (se completează automat după serviciu) -->
+            <div class="form-group mt-3">
+                <label>Angajat</label>
+                <input class="form-control" value="@Model.NumeAngajat" readonly />
+                <input type="hidden" asp-for="Programare.AngajatId" />
+                <span asp-validation-for="Programare.AngajatId" class="text-danger"></span>
+            </div>
+
+            <!-- DataSelectata (GET, filtrează sloturile) -->
+            <div class="form-group mt-3">
+                <label>Data</label>
+                <input type="date"
+                       class="form-control"
+                       name="DataSelectata"
+                       min="@DateTime.Now.ToString("yyyy-MM-dd")"
+                       value="@(Model.DataSelectata?.ToString("yyyy-MM-dd"))"
+                       onchange="reloadWithParams()"
+                       id="dataSelectata" />
+            </div>
+
+            <!-- Client -->
+            @if (!User.IsInRole("Client"))
+            {
+                <div class="form-group mt-3">
+                    <label>Client</label>
+                    <select asp-for="Programare.ClientId" class="form-control" asp-items="Model.Clienti">
+                        <option value="">-- alege client --</option>
+                    </select>
+                    <span asp-validation-for="Programare.ClientId" class="text-danger"></span>
+                </div>
+            }
+            else
+            {
+                <!-- ClientId setat server-side -->
+                <input type="hidden" asp-for="Programare.ClientId" />
+            }
+
+            <!-- Sloturi (doar pentru angajatul serviciului ales + data aleasă) -->
+            <div class="form-group mt-3">
+                <label>Ora disponibilă</label>
+                <select asp-for="Programare.DisponibilitateAngajatId" class="form-control" asp-items="Model.Sloturi">
+                    <option value="">-- alege slot --</option>
+                </select>
+                <span asp-validation-for="Programare.DisponibilitateAngajatId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mt-4">
+                <input type="submit" value="Creează programarea" class="btn btn-primary" />
+                <a asp-page="./Index" class="btn btn-link">Înapoi la listă</a>
+            </div>
+        </form>
+
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        function reloadWithParams() {
+            const serviciuId = document.getElementById('serviciuSelect').value;
+            const data = document.getElementById('dataSelectata').value;
+
+            let url = '?';
+            if (serviciuId) url += `ServiciuId=${encodeURIComponent(serviciuId)}&`;
+            if (data) url += `DataSelectata=${encodeURIComponent(data)}&`;
+
+            window.location = url;
+        }
+    </script>
+}

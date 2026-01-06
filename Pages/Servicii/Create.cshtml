@@ -1,0 +1,82 @@
+﻿@page
+@model Proiect_Salon.Pages.Servicii.CreateModel
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<h4>Serviciu</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <!-- IMPORTANT: All ca să vezi toate erorile -->
+            <div asp-validation-summary="All" class="text-danger"></div>
+
+            <div class="form-group">
+                <span class="text-danger">*</span>
+                <label asp-for="Serviciu.Nume" class="control-label"></label>
+                <input asp-for="Serviciu.Nume" class="form-control" />
+                <span asp-validation-for="Serviciu.Nume" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Serviciu.Pret" class="control-label"></label>
+                <input asp-for="Serviciu.Pret" class="form-control" />
+                <span asp-validation-for="Serviciu.Pret" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Serviciu.DurataMinute" class="control-label"></label>
+                <input asp-for="Serviciu.DurataMinute" class="form-control" />
+                <span asp-validation-for="Serviciu.DurataMinute" class="text-danger"></span>
+            </div>
+
+            <!-- Angajat dropdown corect -->
+            <div class="form-group">
+                <span class="text-danger">*</span>
+                <label asp-for="Serviciu.AngajatId" class="control-label"></label>
+                <select asp-for="Serviciu.AngajatId"
+                        class="form-control"
+                        asp-items="Model.AngajatiSelectList">
+                    <option value="">-- selectează angajat --</option>
+                </select>
+                <span asp-validation-for="Serviciu.AngajatId" class="text-danger"></span>
+            </div>
+
+            <!-- Categorii checkboxes, păstrează bifele -->
+            <div class="form-group">
+                <label>Categorii</label>
+                <div>
+                    @foreach (var c in Model.Categorii)
+                    {
+                        <label class="d-block">
+                            <input type="checkbox"
+                                   name="CategoriiSelectate"
+                                   value="@c.Id"
+                                   @(Model.CategoriiSelectate.Contains(c.Id) ? "checked" : "") />
+                            @c.Nume
+                        </label>
+                    }
+                </div>
+                <span asp-validation-for="CategoriiSelectate" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mt-3">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="mt-3">
+    <a asp-page="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

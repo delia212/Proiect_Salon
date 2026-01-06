@@ -1,0 +1,55 @@
+﻿@page
+@model Proiect_Salon.Pages.DisponibilitatiAngajati.GenereazaOrarModel
+
+<h2>Genereaza orar angajat</h2>
+
+<form method="post">
+    <div class="form-group">
+        <label>Angajat</label>
+        <select asp-for="AngajatId" class="form-control" asp-items="Model.Angajati"></select>
+    </div>
+
+    <div class="form-group">
+        <label>De la data</label>
+        <input asp-for="DataStart" type="date" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>Pana la data</label>
+        <input asp-for="DataEnd" type="date" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>Zile lucrate</label><br />
+        @for (int i = 1; i <= 7; i++)
+        {
+            <label style="margin-right:12px">
+                <input type="checkbox" name="ZileSelectate" value="@i" />
+                @Model.NumeZi(i)
+            </label>
+        }
+    </div>
+
+    <div class="form-group">
+        <label>Ora start</label>
+        <input asp-for="OraStart" type="time" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>Ora sfarsit</label>
+        <input asp-for="OraSfarsit" type="time" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>Durata slot (minute)</label>
+        <input asp-for="SlotMinutes" type="number" min="5" max="180" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Genereaza orar</button>
+</form>
+
+@if (!string.IsNullOrEmpty(Model.Message))
+{
+    <hr />
+    <p><strong>@Model.Message</strong></p>
+}

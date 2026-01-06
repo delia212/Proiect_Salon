@@ -1,0 +1,51 @@
+﻿@page
+@model Proiect_Salon.Pages.Programari.DeleteModel
+
+@{
+    ViewData["Title"] = "Ștergere";
+}
+
+<h1>Ștergere</h1>
+
+<h3>Ești sigur că vrei să ștergi această programare?</h3>
+
+<div>
+    <h4>Programare</h4>
+    <hr />
+
+    <dl class="row">
+        <dt class="col-sm-2">Id</dt>
+        <dd class="col-sm-10">@Model.Programare.Id</dd>
+
+        <dt class="col-sm-2">Data/Ora</dt>
+        <dd class="col-sm-10">@Model.Programare.DataOra</dd>
+
+        <dt class="col-sm-2">Status</dt>
+        <dd class="col-sm-10">@Model.Programare.Status</dd>
+
+        <dt class="col-sm-2">Client</dt>
+        <dd class="col-sm-10">
+            @(Model.Programare.Client != null
+                        ? Model.Programare.Client.Nume + " " + Model.Programare.Client.Prenume
+                        : "")
+        </dd>
+
+        <dt class="col-sm-2">Angajat</dt>
+        <dd class="col-sm-10">
+            @(Model.Programare.Angajat != null
+                        ? Model.Programare.Angajat.Nume + " " + Model.Programare.Angajat.Prenume
+                        : "")
+        </dd>
+
+        <dt class="col-sm-2">Serviciu</dt>
+        <dd class="col-sm-10">
+            @(Model.Programare.Serviciu != null ? Model.Programare.Serviciu.Nume : "")
+        </dd>
+    </dl>
+
+    <form method="post">
+        <input type="hidden" asp-for="Programare.Id" />
+        <button type="submit" class="btn btn-danger">Șterge</button>
+        <a asp-page="./Index" class="btn btn-link">Înapoi la listă</a>
+    </form>
+</div>

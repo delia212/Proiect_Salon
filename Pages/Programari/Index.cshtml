@@ -1,0 +1,87 @@
+﻿@page
+@model Proiect_Salon.Pages.Programari.IndexModel
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-page="Create">Create New</a>
+</p>
+
+<form method="get" class="mb-3">
+    <div class="d-flex flex-wrap gap-2 align-items-end">
+
+        <div>
+            <label class="form-label">Find (Client / Angajat / Serviciu)</label>
+            <input type="text" name="SearchString" value="@Model.SearchString" class="form-control" />
+        </div>
+
+        <div>
+            <label class="form-label">Data</label>
+            <input type="date" name="Data"
+                   value="@(Model.Data?.ToString("yyyy-MM-dd"))"
+                   class="form-control" />
+        </div>
+
+        <div>
+            <label class="form-label">Angajat</label>
+            <select name="AngajatId" class="form-control" asp-items="Model.Angajati">
+                <option value="">-- toti --</option>
+            </select>
+        </div>
+
+        <div>
+            <label class="form-label">Status</label>
+            <select name="Status" class="form-control">
+                <option value="">-- toate --</option>
+                <option value="Noua">Noua</option>
+                <option value="Confirmata">Confirmata</option>
+                <option value="Finalizata">Finalizata</option>
+                <option value="Anulata">Anulata</option>
+            </select>
+        </div>
+
+        <div>
+            <button type="submit" class="btn btn-primary">Search</button>
+            <a class="btn btn-link" asp-page="./Index">Back to full List</a>
+        </div>
+
+    </div>
+</form>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Programare[0].Id)</th>
+            <th>@Html.DisplayNameFor(model => model.Programare[0].DataOra)</th>
+            <th>@Html.DisplayNameFor(model => model.Programare[0].Status)</th>
+            <th>@Html.DisplayNameFor(model => model.Programare[0].Client)</th>
+            <th>@Html.DisplayNameFor(model => model.Programare[0].Angajat)</th>
+            <th>@Html.DisplayNameFor(model => model.Programare[0].Serviciu)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Programare)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.Id)</td>
+                <td>@item.DataOra.ToString("dd.MM.yyyy HH:mm")</td>
+                <td>@Html.DisplayFor(modelItem => item.Status)</td>
+                <td>@(item.Client != null ? item.Client.Nume + " " + item.Client.Prenume : "")</td>
+                <td>@(item.Angajat != null ? item.Angajat.Nume + " " + item.Angajat.Prenume : "")</td>
+                <td>@Html.DisplayFor(modelItem => item.Serviciu.Nume)</td>
+                <td>
+                    <a asp-page="./Details" asp-route-id="@item.Id">Details</a>
+                    <text> | </text>
+                    <a asp-page="./Edit" asp-route-id="@item.Id">Edit</a>
+                    <text> | </text>
+                    <a asp-page="./Delete" asp-route-id="@item.Id">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

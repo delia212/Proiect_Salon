@@ -1,0 +1,55 @@
+﻿@page
+@model Proiect_Salon.Pages.DisponibilitatiAngajati.IndexModel
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-page="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.DisponibilitateAngajat[0].Start)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DisponibilitateAngajat[0].End)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DisponibilitateAngajat[0].EsteRezervat)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DisponibilitateAngajat[0].Angajat)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model.DisponibilitateAngajat) {
+        <tr>
+                <td>
+                    @item.Start.ToString("dd.MM.yyyy HH:mm")
+                </td>
+                <td>
+                    @item.End.ToString("dd.MM.yyyy HH:mm")
+                </td>
+
+            <td>
+                @Html.DisplayFor(modelItem => item.EsteRezervat)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Angajat.Nume)
+            </td>
+            <td>
+                <a asp-page="./Edit" asp-route-id="@item.Id">Edit</a> |
+                <a asp-page="./Details" asp-route-id="@item.Id">Details</a> |
+                <a asp-page="./Delete" asp-route-id="@item.Id">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

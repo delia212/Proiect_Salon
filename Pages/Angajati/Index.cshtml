@@ -1,0 +1,70 @@
+﻿@page
+@model Proiect_Salon.Pages.Angajati.IndexModel
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-page="Create">Create New</a> |
+    <a asp-page="CreateUser">Creează cont de login (Angajat)</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Angajat[0].Id)
+            </th>
+
+            <th>
+                @Html.DisplayNameFor(model => model.Angajat[0].Nume)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Angajat[0].Prenume)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Angajat[0].AniExperienta)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Angajat[0].Descriere)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Angajat[0].PortofoliuUrl)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model.Angajat) {
+        <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Id)
+                </td>
+
+            <td>
+                @Html.DisplayFor(modelItem => item.Nume)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Prenume)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.AniExperienta)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Descriere)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PortofoliuUrl)
+            </td>
+            <td>
+                <a asp-page="./Edit" asp-route-id="@item.Id">Edit</a> |
+                <a asp-page="./Details" asp-route-id="@item.Id">Details</a> |
+                <a asp-page="./Delete" asp-route-id="@item.Id">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

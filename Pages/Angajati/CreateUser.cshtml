@@ -1,0 +1,54 @@
+﻿@page
+@model Proiect_Salon.Pages.Angajati.CreateUserModel
+@{
+    ViewData["Title"] = "Creează cont pentru Angajat";
+}
+
+<h1>@ViewData["Title"]</h1>
+<hr />
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+<form method="post" class="mt-3">
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="form-group mt-3">
+        <label asp-for="Input.AngajatId"></label>
+        <select asp-for="Input.AngajatId" class="form-control" asp-items="Model.AngajatiFaraCont">
+            <option value="">-- alege angajat --</option>
+        </select>
+        <span asp-validation-for="Input.AngajatId" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mt-3">
+        <label asp-for="Input.Email"></label>
+        <input asp-for="Input.Email" class="form-control" />
+        <span asp-validation-for="Input.Email" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mt-3">
+        <label asp-for="Input.Password"></label>
+        <input asp-for="Input.Password" class="form-control" />
+        <span asp-validation-for="Input.Password" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mt-3">
+        <label asp-for="Input.ConfirmPassword"></label>
+        <input asp-for="Input.ConfirmPassword" class="form-control" />
+        <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mt-4">
+        <button type="submit" class="btn btn-primary">Creează cont</button>
+        <a asp-page="./Index" class="btn btn-link">Înapoi</a>
+    </div>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

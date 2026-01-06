@@ -1,0 +1,65 @@
+﻿@page
+@model Proiect_Salon.Pages.DisponibilitatiAngajati.EditModel
+
+@{
+    ViewData["Title"] = "Edit";
+
+    // minim: ACUM (format corect pt datetime-local)
+    var minDt = DateTime.Now.ToString("yyyy-MM-ddTHH:mm");
+}
+
+<h1>Edit</h1>
+
+<h4>DisponibilitateAngajat</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post" novalidate>
+
+            <div asp-validation-summary="All" class="text-danger"></div>
+
+            <input type="hidden" asp-for="DisponibilitateAngajat.Id" />
+
+            <div class="form-group mb-3">
+                <span class="text-danger">*</span>
+                <label asp-for="DisponibilitateAngajat.Start" class="control-label"></label>
+                <input asp-for="DisponibilitateAngajat.Start"
+                       type="datetime-local"
+                       class="form-control"
+                       min="@DateTime.Now.ToString("yyyy-MM-ddTHH:mm")" />
+                <span asp-validation-for="DisponibilitateAngajat.Start" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <span class="text-danger">*</span>
+                <label asp-for="DisponibilitateAngajat.End" class="control-label"></label>
+                <input asp-for="DisponibilitateAngajat.End"
+                       type="datetime-local"
+                       class="form-control"
+                       min="@DateTime.Now.ToString("yyyy-MM-ddTHH:mm")" />
+                <span asp-validation-for="DisponibilitateAngajat.End" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="DisponibilitateAngajat.AngajatId" class="control-label"></label>
+                <select asp-for="DisponibilitateAngajat.AngajatId"
+                        class="form-control"
+                        asp-items="ViewBag.AngajatId">
+                    <option value="">-- alege angajat --</option>
+                </select>
+                <span asp-validation-for="DisponibilitateAngajat.AngajatId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+                <a asp-page="./Index" class="btn btn-link">Back to List</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
