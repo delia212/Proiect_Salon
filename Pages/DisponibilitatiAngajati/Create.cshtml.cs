@@ -5,8 +5,8 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
-using Proiect_Salon.Data;
-using Proiect_Salon.Models;
+using Proiect_Salon.Data.Data;
+using Proiect_Salon.Data.Models;
 using Microsoft.AspNetCore.Authorization;
 
 
@@ -16,9 +16,9 @@ namespace Proiect_Salon.Pages.DisponibilitatiAngajati
 
     public class CreateModel : PageModel
     {
-        private readonly SalonContext _context;
+        private readonly ApplicationDbContext _context;
 
-        public CreateModel(SalonContext context)
+        public CreateModel(ApplicationDbContext context)
         {
             _context = context;
         }
@@ -38,7 +38,7 @@ namespace Proiect_Salon.Pages.DisponibilitatiAngajati
         {
             await IncarcaAngajatiAsync();
 
-            // ✅ VALIDARE: nu permite în trecut
+            
             if (DisponibilitateAngajat.Start < DateTime.Now)
             {
                 ModelState.AddModelError("DisponibilitateAngajat.Start", "Start nu poate fi în trecut.");
@@ -49,7 +49,7 @@ namespace Proiect_Salon.Pages.DisponibilitatiAngajati
                 ModelState.AddModelError("DisponibilitateAngajat.End", "End nu poate fi în trecut.");
             }
 
-            // ✅ VALIDARE: Start < End
+            
             if (DisponibilitateAngajat.End <= DisponibilitateAngajat.Start)
             {
                 ModelState.AddModelError("", "End trebuie să fie după Start.");
@@ -60,7 +60,7 @@ namespace Proiect_Salon.Pages.DisponibilitatiAngajati
                 return Page();
             }
 
-            // nu lăsăm userul să seteze EsteRezervat manual
+            
             DisponibilitateAngajat.EsteRezervat = false;
 
             _context.DisponibilitatiAngajati.Add(DisponibilitateAngajat);

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="Proiect_Salon.Mobile.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:pages="clr-namespace:Proiect_Salon.Mobile.Pages">
+
+    <TabBar>
+
+        <ShellContent
+            Title="Servicii"
+            ContentTemplate="{DataTemplate pages:ServiciiPage}"
+            Route="servicii" />
+
+        <ShellContent
+            Title="Programările mele"
+            ContentTemplate="{DataTemplate pages:ProgramariMePage}"
+            Route="programari_me" />
+
+        <ShellContent
+            Title="Programare nouă"
+            ContentTemplate="{DataTemplate pages:ProgramarePage}"
+            Route="programare_noua" />
+
+        <!--TAB Logout -->
+        <ShellContent
+            Title="Logout"
+            ContentTemplate="{DataTemplate pages:LogoutPage}"
+            Route="logout" />
+
+    </TabBar>
+</Shell>

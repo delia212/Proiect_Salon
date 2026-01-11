@@ -6,18 +6,18 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
-using Proiect_Salon.Data;
-using Proiect_Salon.Models;
+using Proiect_Salon.Data.Data;
+using Proiect_Salon.Data.Models;
 using Microsoft.AspNetCore.Identity;
 
 namespace Proiect_Salon.Pages.Programari
 {
     public class IndexModel : PageModel
     {
-        private readonly SalonContext _context;
+        private readonly ApplicationDbContext _context;
         private readonly UserManager<IdentityUser> _userManager;
 
-        public IndexModel(SalonContext context, UserManager<IdentityUser> userManager)
+        public IndexModel(ApplicationDbContext context, UserManager<IdentityUser> userManager)
         {
             _context = context;
             _userManager = userManager;
@@ -25,7 +25,7 @@ namespace Proiect_Salon.Pages.Programari
 
         public IList<Programare> Programare { get; set; } = new List<Programare>();
 
-        // SEARCH + FILTERS (GET)
+    
         [BindProperty(SupportsGet = true)]
         public string? SearchString { get; set; }
 
@@ -38,10 +38,10 @@ namespace Proiect_Salon.Pages.Programari
         [BindProperty(SupportsGet = true)]
         public StatusProgramare? Status { get; set; }
 
-        // dropdown angajati
+        
         public SelectList Angajati { get; set; } = null!;
 
-        // ✅ HELPER: ia ClientId pentru userul logat
+        
         private async Task<int?> GetCurrentClientIdAsync()
         {
             var identityUserId = _userManager.GetUserId(User);
@@ -55,7 +55,7 @@ namespace Proiect_Salon.Pages.Programari
 
         public async Task OnGetAsync()
         {
-            // dropdown Angajati
+            
             var ang = await _context.Angajati
                 .AsNoTracking()
                 .Select(a => new { a.Id, NumeComplet = a.Nume + " " + a.Prenume })
@@ -64,7 +64,7 @@ namespace Proiect_Salon.Pages.Programari
 
             Angajati = new SelectList(ang, "Id", "NumeComplet");
 
-            // query principal
+            
             var query = _context.Programari
                 .AsNoTracking()
                 .Include(p => p.Angajat)
@@ -72,7 +72,7 @@ namespace Proiect_Salon.Pages.Programari
                 .Include(p => p.Serviciu)
                 .AsQueryable();
 
-            // ✅ FILTRU DE SECURITATE: dacă e Client, vede doar programările lui
+            
             if (User.IsInRole("Client"))
             {
                 var clientId = await GetCurrentClientIdAsync();
@@ -85,9 +85,7 @@ namespace Proiect_Salon.Pages.Programari
                 query = query.Where(p => p.ClientId == clientId.Value);
             }
 
-            // ======= filtrele tale existente =======
-
-            // Filtru Data (zi)
+            
             if (Data.HasValue)
             {
                 var d = Data.Value.Date;
@@ -95,19 +93,19 @@ namespace Proiect_Salon.Pages.Programari
                 query = query.Where(p => p.DataOra >= d && p.DataOra < dEnd);
             }
 
-            // Filtru Angajat
+            
             if (AngajatId.HasValue && AngajatId.Value > 0)
             {
                 query = query.Where(p => p.AngajatId == AngajatId.Value);
             }
 
-            // Filtru Status
+            
             if (Status.HasValue)
             {
                 query = query.Where(p => p.Status == Status.Value);
             }
 
-            // Search (client + serviciu + angajat)
+            
             if (!string.IsNullOrWhiteSpace(SearchString))
             {
                 var s = SearchString.Trim();

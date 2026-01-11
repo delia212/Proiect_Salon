@@ -2,8 +2,8 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
-using Proiect_Salon.Data;
-using Proiect_Salon.Models;
+using Proiect_Salon.Data.Data;
+using Proiect_Salon.Data.Models;
 using Microsoft.AspNetCore.Authorization;
 
 
@@ -14,8 +14,8 @@ public class GenereazaOrarModel : PageModel
 {
    
 
-    private readonly SalonContext _context;
-    public GenereazaOrarModel(SalonContext context)
+    private readonly ApplicationDbContext _context;
+    public GenereazaOrarModel(ApplicationDbContext context)
     {
         _context = context;
     }

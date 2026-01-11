@@ -2,8 +2,8 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
-using Proiect_Salon.Data;
-using Proiect_Salon.Models;
+using Proiect_Salon.Data.Data;
+using Proiect_Salon.Data.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -17,9 +17,9 @@ namespace Proiect_Salon.Pages.DisponibilitatiAngajati
 
     public class DeleteModel : PageModel
     {
-        private readonly Proiect_Salon.Data.SalonContext _context;
+        private readonly ApplicationDbContext _context;
 
-        public DeleteModel(Proiect_Salon.Data.SalonContext context)
+        public DeleteModel(ApplicationDbContext context)
         {
             _context = context;
         }

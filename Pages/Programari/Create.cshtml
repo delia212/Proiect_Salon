@@ -15,7 +15,7 @@
         <form method="post">
             <div asp-validation-summary="All" class="text-danger"></div>
 
-            <!-- Serviciu (alegi aici) -->
+            
             <div class="form-group mt-3">
                 <label>Serviciu</label>
                 <select asp-for="Programare.ServiciuId"
@@ -28,7 +28,7 @@
                 <span asp-validation-for="Programare.ServiciuId" class="text-danger"></span>
             </div>
 
-            <!-- Angajat (se completează automat după serviciu) -->
+            
             <div class="form-group mt-3">
                 <label>Angajat</label>
                 <input class="form-control" value="@Model.NumeAngajat" readonly />
@@ -36,7 +36,7 @@
                 <span asp-validation-for="Programare.AngajatId" class="text-danger"></span>
             </div>
 
-            <!-- DataSelectata (GET, filtrează sloturile) -->
+            
             <div class="form-group mt-3">
                 <label>Data</label>
                 <input type="date"
@@ -48,7 +48,7 @@
                        id="dataSelectata" />
             </div>
 
-            <!-- Client -->
+            
             @if (!User.IsInRole("Client"))
             {
                 <div class="form-group mt-3">

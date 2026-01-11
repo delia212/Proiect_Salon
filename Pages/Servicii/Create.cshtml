@@ -12,7 +12,7 @@
 <div class="row">
     <div class="col-md-4">
         <form method="post">
-            <!-- IMPORTANT: All ca să vezi toate erorile -->
+            
             <div asp-validation-summary="All" class="text-danger"></div>
 
             <div class="form-group">
@@ -34,7 +34,7 @@
                 <span asp-validation-for="Serviciu.DurataMinute" class="text-danger"></span>
             </div>
 
-            <!-- Angajat dropdown corect -->
+            
             <div class="form-group">
                 <span class="text-danger">*</span>
                 <label asp-for="Serviciu.AngajatId" class="control-label"></label>
@@ -46,7 +46,7 @@
                 <span asp-validation-for="Serviciu.AngajatId" class="text-danger"></span>
             </div>
 
-            <!-- Categorii checkboxes, păstrează bifele -->
+            
             <div class="form-group">
                 <label>Categorii</label>
                 <div>

@@ -6,17 +6,17 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
-using Proiect_Salon.Data;
-using Proiect_Salon.Models;
+using Proiect_Salon.Data.Data;
+using Proiect_Salon.Data.Models;
 
 namespace Proiect_Salon.Pages.Programari
 {
     public class EditModel : PageModel
     {
-        private readonly SalonContext _context;
+        private readonly ApplicationDbContext _context;
         private readonly UserManager<IdentityUser> _userManager;
 
-        public EditModel(SalonContext context, UserManager<IdentityUser> userManager)
+        public EditModel(ApplicationDbContext context, UserManager<IdentityUser> userManager)
         {
             _context = context;
             _userManager = userManager;
@@ -27,7 +27,7 @@ namespace Proiect_Salon.Pages.Programari
 
         public SelectList StatusList { get; set; } = null!;
 
-        // ✅ HELPER: ia ClientId pentru userul logat
+        
         private async Task<int?> GetCurrentClientIdAsync()
         {
             var identityUserId = _userManager.GetUserId(User);
@@ -51,7 +51,7 @@ namespace Proiect_Salon.Pages.Programari
             if (prog == null)
                 return NotFound();
 
-            // ✅ OWNER CHECK: clientul poate edita doar programarea lui
+           
             if (User.IsInRole("Client"))
             {
                 var clientId = await GetCurrentClientIdAsync();
@@ -69,7 +69,7 @@ namespace Proiect_Salon.Pages.Programari
 
         public async Task<IActionResult> OnPostAsync()
         {
-            // programarea veche din DB (cu slot vechi)
+            
             var progDb = await _context.Programari
                 .AsNoTracking()
                 .FirstOrDefaultAsync(p => p.Id == Programare.Id);
@@ -77,7 +77,7 @@ namespace Proiect_Salon.Pages.Programari
             if (progDb == null)
                 return NotFound();
 
-            // ✅ OWNER CHECK: clientul poate edita doar programarea lui
+           
             if (User.IsInRole("Client"))
             {
                 var clientId = await GetCurrentClientIdAsync();
@@ -86,7 +86,7 @@ namespace Proiect_Salon.Pages.Programari
                 if (progDb.ClientId != clientId.Value)
                     return Forbid();
 
-                // ✅ clientul NU are voie să schimbe ClientId din form
+               
                 Programare.ClientId = progDb.ClientId;
             }
 
@@ -114,7 +114,7 @@ namespace Proiect_Salon.Pages.Programari
                         oldSlot.EsteRezervat = false;
                 }
 
-                // la anulare nu mai contează slotul
+                
                 Programare.DisponibilitateAngajatId = null;
 
                 _context.Attach(Programare).State = EntityState.Modified;
@@ -122,9 +122,7 @@ namespace Proiect_Salon.Pages.Programari
                 return RedirectToPage("./Index");
             }
 
-            // ---------------------------------------------------------
-            // dacă user schimbă DataOra sau AngajatId => căutăm slotul nou
-            // ---------------------------------------------------------
+            
             var changedDateOrAngajat =
                 progDb.DataOra != Programare.DataOra ||
                 progDb.AngajatId != Programare.AngajatId;
@@ -171,7 +169,7 @@ namespace Proiect_Salon.Pages.Programari
                     // 3) rezervă slotul nou
                     newSlot.EsteRezervat = true;
 
-                    // 4) sincronizează FK-ul programării cu slotul nou
+                    
                     Programare.DisponibilitateAngajatId = newSlot.Id;
 
                     // sincronizează și AngajatId/DataOra cu slotul
@@ -180,7 +178,7 @@ namespace Proiect_Salon.Pages.Programari
                 }
                 else
                 {
-                    // nu s-a schimbat nimic => păstrează slotul vechi
+                    
                     Programare.DisponibilitateAngajatId = oldSlotId;
                 }
 
@@ -207,7 +205,7 @@ namespace Proiect_Salon.Pages.Programari
                 await _context.Angajati.AsNoTracking().OrderBy(a => a.Nume).ToListAsync(),
                 "Id", "Nume", Programare.AngajatId);
 
-            // ✅ IMPORTANT: pentru client, nu afișăm lista de clienți (nu are voie să schimbe ClientId)
+            
             if (!User.IsInRole("Client"))
             {
                 ViewData["ClientId"] = new SelectList(

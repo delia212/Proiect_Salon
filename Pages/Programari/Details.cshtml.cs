@@ -4,18 +4,18 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
-using Proiect_Salon.Data;
-using Proiect_Salon.Models;
+using Proiect_Salon.Data.Data;
+using Proiect_Salon.Data.Models;
 using System.Linq;
 
 namespace Proiect_Salon.Pages.Programari
 {
     public class DetailsModel : PageModel
     {
-        private readonly SalonContext _context;
+        private readonly ApplicationDbContext _context;
         private readonly UserManager<IdentityUser> _userManager;
 
-        public DetailsModel(SalonContext context, UserManager<IdentityUser> userManager)
+        public DetailsModel(ApplicationDbContext context, UserManager<IdentityUser> userManager)
         {
             _context = context;
             _userManager = userManager;
@@ -23,7 +23,7 @@ namespace Proiect_Salon.Pages.Programari
 
         public Programare Programare { get; set; } = default!;
 
-        // ✅ HELPER: ia ClientId pentru userul logat
+        
         private async Task<int?> GetCurrentClientIdAsync()
         {
             var identityUserId = _userManager.GetUserId(User);
@@ -50,7 +50,7 @@ namespace Proiect_Salon.Pages.Programari
             if (programare == null)
                 return NotFound();
 
-            // ✅ OWNER CHECK: dacă e Client, să fie doar programarea lui
+            
             if (User.IsInRole("Client"))
             {
                 var clientId = await GetCurrentClientIdAsync();

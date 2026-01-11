@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Proiect_Salon.Mobile.Pages.ProgramarePage"
+    Title="Programare">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12">
+
+            <Button Text="Încarcă date" Clicked="OnLoadClicked"/>
+
+            <ActivityIndicator x:Name="Loader" IsVisible="False" IsRunning="False"/>
+            <Label x:Name="ErrorLabel" TextColor="Red" IsVisible="False"/>
+            <Label x:Name="ResultLabel" IsVisible="False"/>
+
+            <Label Text="Angajat" FontAttributes="Bold"/>
+            <Picker x:Name="AngajatPicker" Title="Alege angajat" SelectedIndexChanged="OnAngajatChanged"/>
+
+            <Label Text="Serviciu" FontAttributes="Bold"/>
+            <Picker x:Name="ServiciuPicker" Title="Alege serviciu"/>
+
+            <Label Text="Slot disponibil" FontAttributes="Bold"/>
+            <Picker x:Name="SlotPicker" Title="Alege interval"/>
+
+            <Label Text="ClientId" FontAttributes="Bold"/>
+            <Entry x:Name="ClientIdEntry" Keyboard="Numeric" Placeholder="Ex: 1"/>
+
+            <Button Text="Creează Programarea" Clicked="OnCreateClicked"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

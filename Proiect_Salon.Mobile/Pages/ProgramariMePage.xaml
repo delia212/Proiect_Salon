@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Proiect_Salon.Mobile.Pages.ProgramariMePage"
+    Title="Programările mele">
+
+    <VerticalStackLayout Padding="12" Spacing="10">
+
+        <Button Text="Reîncarcă" Clicked="OnReloadClicked"/>
+
+        <ActivityIndicator x:Name="Loader" IsVisible="False" IsRunning="False"/>
+
+        <Label x:Name="ErrorLabel" TextColor="Red" IsVisible="False"/>
+
+        <CollectionView x:Name="List">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="6" Padding="12" BorderColor="LightGray">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="{Binding DataOra, StringFormat='Data: {0:dd.MM.yyyy HH:mm}'}"
+                                   FontAttributes="Bold"/>
+                            <Label Text="{Binding Status, StringFormat='Status: {0}'}"/>
+                            <Label Text="{Binding AngajatId, StringFormat='AngajatId: {0}'}"/>
+                            <Label Text="{Binding ServiciuId, StringFormat='ServiciuId: {0}'}"/>
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </VerticalStackLayout>
+</ContentPage>

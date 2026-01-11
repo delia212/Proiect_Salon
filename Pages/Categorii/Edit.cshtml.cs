@@ -6,16 +6,16 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
-using Proiect_Salon.Data;
-using Proiect_Salon.Models;
+using Proiect_Salon.Data.Data;
+using Proiect_Salon.Data.Models;
 
 namespace Proiect_Salon.Pages.Categorii
 {
     public class EditModel : PageModel
     {
-        private readonly Proiect_Salon.Data.SalonContext _context;
+        private readonly ApplicationDbContext _context;
 
-        public EditModel(Proiect_Salon.Data.SalonContext context)
+        public EditModel(ApplicationDbContext context)
         {
             _context = context;
         }

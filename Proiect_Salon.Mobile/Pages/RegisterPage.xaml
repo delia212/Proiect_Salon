@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Proiect_Salon.Mobile.Pages.RegisterPage"
+    Title="Register">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="12">
+
+            <Label Text="Creează cont" FontSize="26" FontAttributes="Bold" />
+            <Label Text="Înregistrează-te ca să poți face programări și review-uri." Opacity="0.8"/>
+
+            <Entry x:Name="EmailEntry" Placeholder="Email" Keyboard="Email" />
+            <Entry x:Name="PasswordEntry" Placeholder="Parolă" IsPassword="True" />
+
+            <ActivityIndicator x:Name="Loader" IsVisible="False" IsRunning="False" />
+            <Label x:Name="ErrorLabel" TextColor="Red" IsVisible="False" />
+            <Label x:Name="ResultLabel" TextColor="Green" IsVisible="False" />
+
+            <Button Text="Register" Clicked="OnRegisterClicked" />
+
+            <Button Text="Ai deja cont? Login"
+                    Clicked="OnGoLoginClicked"
+                    BackgroundColor="Transparent"
+                    TextColor="Purple"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

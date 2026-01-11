@@ -1,29 +1,33 @@
 ﻿using System;
 using System.Linq;
+using System.Threading.Tasks;
+
+using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using Proiect_Salon.Data;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+
+using Proiect_Salon.Data.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// 1) Contextul aplicației
-builder.Services.AddDbContext<SalonContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("SalonContext")));
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 
-// 2) Contextul Identity
-builder.Services.AddDbContext<SalonIdentityContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("SalonContext")));
 
-// 3) Identity + Roles
+builder.Services.AddDbContext<ApplicationDbContext>(options =>
+    options.UseSqlServer(connectionString));
+
+
 builder.Services
     .AddDefaultIdentity<IdentityUser>(options =>
     {
         options.SignIn.RequireConfirmedAccount = false;
     })
     .AddRoles<IdentityRole>()
-    .AddEntityFrameworkStores<SalonIdentityContext>();
+    .AddEntityFrameworkStores<ApplicationDbContext>();
 
-// ✅ Politici (Admin / Angajat / Client)
+
 builder.Services.AddAuthorization(options =>
 {
     options.AddPolicy("AdminOnly", p => p.RequireRole("Admin"));
@@ -31,50 +35,39 @@ builder.Services.AddAuthorization(options =>
     options.AddPolicy("ClientOrAdmin", p => p.RequireRole("Client", "Admin"));
     options.AddPolicy("Nobody", p => p.RequireAssertion(_ => false));
     options.AddPolicy("AnyAuth", p => p.RequireAuthenticatedUser());
-
 });
 
-// ✅ Reguli pe foldere + pagini
+//  Razor Pages + reguli acces
 builder.Services.AddRazorPages(options =>
 {
-    // DOAR ADMIN
     options.Conventions.AuthorizeFolder("/Angajati", "AdminOnly");
     options.Conventions.AuthorizeFolder("/Servicii", "AdminOnly");
     options.Conventions.AuthorizeFolder("/Categorii", "AdminOnly");
 
-    // ANGAJAT + ADMIN
     options.Conventions.AuthorizeFolder("/DisponibilitatiAngajati", "EmployeeOrAdmin");
     options.Conventions.AuthorizeFolder("/GenereazaOrar", "EmployeeOrAdmin");
 
-    // PROGRAMARI user autentificat
     options.Conventions.AuthorizeFolder("/Programari", "AnyAuth");
 
-
-    //acces clienti create din register
     options.Conventions.AuthorizePage("/Clienti/Create", "Nobody");
 
-    // REVIEWURI:
-    // Index/Details rămân neprotejate (toată lumea poate vedea review-urile)
-    // CRUD doar Client/Admin
     options.Conventions.AuthorizePage("/Reviewuri/Create", "ClientOrAdmin");
     options.Conventions.AuthorizePage("/Reviewuri/Edit", "AdminOnly");
     options.Conventions.AuthorizePage("/Reviewuri/Delete", "AdminOnly");
 
-    //acces clienti
     options.Conventions.AuthorizePage("/Clienti/Index", "EmployeeOrAdmin");
     options.Conventions.AuthorizePage("/Clienti/Details", "EmployeeOrAdmin");
     options.Conventions.AuthorizePage("/Clienti/Edit", "EmployeeOrAdmin");
     options.Conventions.AuthorizePage("/Clienti/Delete", "AdminOnly");
     options.Conventions.AuthorizePage("/Clienti/Create", "Nobody");
-
 });
 
 var app = builder.Build();
 
-// ✅ seed roluri + admin
+
 await SeedRolesAndAdminAsync(app);
 
-// Pipeline
+
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Error");

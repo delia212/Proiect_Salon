@@ -7,17 +7,17 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
-using Proiect_Salon.Data;
-using Proiect_Salon.Models;
+using Proiect_Salon.Data.Data;
+using Proiect_Salon.Data.Models;
 
 namespace Proiect_Salon.Pages.Programari
 {
     public class CreateModel : PageModel
     {
-        private readonly SalonContext _context;
+        private readonly ApplicationDbContext _context;
         private readonly UserManager<IdentityUser> _userManager;
 
-        public CreateModel(SalonContext context, UserManager<IdentityUser> userManager)
+        public CreateModel(ApplicationDbContext context, UserManager<IdentityUser> userManager)
         {
             _context = context;
             _userManager = userManager;
@@ -41,7 +41,7 @@ namespace Proiect_Salon.Pages.Programari
         [BindProperty]
         public Programare Programare { get; set; } = new();
 
-        // ✅ HELPER: ia ClientId pentru userul logat
+        
         private async Task<int?> GetCurrentClientIdAsync()
         {
             var identityUserId = _userManager.GetUserId(User);
@@ -57,7 +57,7 @@ namespace Proiect_Salon.Pages.Programari
         {
             await IncarcaListeAsync();
 
-            // dacă s-a ales serviciu din query (?ServiciuId=3)
+            
             if (ServiciuId > 0)
             {
                 var serviciu = await _context.Servicii
@@ -72,7 +72,7 @@ namespace Proiect_Salon.Pages.Programari
                 }
             }
 
-            // ✅ dacă e client, setăm automat ClientId (și UI-ul îl poate ascunde)
+            
             if (User.IsInRole("Client"))
             {
                 var clientId = await GetCurrentClientIdAsync();
@@ -83,7 +83,7 @@ namespace Proiect_Salon.Pages.Programari
 
         private async Task IncarcaListeAsync()
         {
-            // ✅ dacă e Client, nu mai încărcăm lista de clienți (nu are voie să aleagă alt client)
+            
             if (!User.IsInRole("Client"))
             {
                 Clienti = new SelectList(
@@ -148,10 +148,10 @@ namespace Proiect_Salon.Pages.Programari
 
         public async Task<IActionResult> OnPostAsync()
         {
-            // Reîncarcă listele (ca să nu pice pagina la return Page())
+            
             await IncarcaListeAsync();
 
-            // ✅ dacă e client, setăm ClientId automat și nu îl validăm din UI
+          
             if (User.IsInRole("Client"))
             {
                 var clientId = await GetCurrentClientIdAsync();
@@ -161,7 +161,7 @@ namespace Proiect_Salon.Pages.Programari
             }
             else
             {
-                // Validări simple (doar pentru admin/angajat, care aleg clientul din dropdown)
+                
                 if (!User.IsInRole("Client") && Programare.ClientId == 0)
                     ModelState.AddModelError("Programare.ClientId", "Selectează clientul.");
 
@@ -173,7 +173,7 @@ namespace Proiect_Salon.Pages.Programari
             if (Programare.DisponibilitateAngajatId == null || Programare.DisponibilitateAngajatId == 0)
                 ModelState.AddModelError("Programare.DisponibilitateAngajatId", "Selectează un slot.");
 
-            // Setăm angajatul server-side, din Serviciu (nu din hidden)
+            
             var serviciu = await _context.Servicii
                 .AsNoTracking()
                 .FirstOrDefaultAsync(s => s.Id == Programare.ServiciuId);
@@ -200,7 +200,7 @@ namespace Proiect_Salon.Pages.Programari
                 return Page();
             }
 
-            // NU permitem programări în trecut
+            
             if (slot.Start < DateTime.Now)
             {
                 ModelState.AddModelError("", "Nu poți face o programare în trecut.");
@@ -214,18 +214,18 @@ namespace Proiect_Salon.Pages.Programari
                 return Page();
             }
 
-            // Verificare safety: slotul trebuie să fie al angajatului serviciului
+            
             if (slot.AngajatId != Programare.AngajatId)
             {
                 ModelState.AddModelError("", "Slotul nu aparține angajatului serviciului ales.");
                 return Page();
             }
 
-            // completare automată
+           
             Programare.DataOra = slot.Start;
             Programare.Status = StatusProgramare.Noua;
 
-            // rezervă slotul
+            
             slot.EsteRezervat = true;
 
             _context.Programari.Add(Programare);

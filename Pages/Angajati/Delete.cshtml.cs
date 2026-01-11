@@ -5,16 +5,16 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
-using Proiect_Salon.Data;
-using Proiect_Salon.Models;
+using Proiect_Salon.Data.Data;
+using Proiect_Salon.Data.Models;
 
 namespace Proiect_Salon.Pages.Angajati
 {
     public class DeleteModel : PageModel
     {
-        private readonly Proiect_Salon.Data.SalonContext _context;
+        private readonly ApplicationDbContext _context;
 
-        public DeleteModel(Proiect_Salon.Data.SalonContext context)
+        public DeleteModel(ApplicationDbContext context)
         {
             _context = context;
         }
@@ -48,7 +48,7 @@ namespace Proiect_Salon.Pages.Angajati
 
             ModelState.Clear();
 
-            // 1) verifică dacă angajatul e folosit în alte tabele
+            
             var areServicii = await _context.Servicii.AnyAsync(s => s.AngajatId == id.Value);
             var areProgramari = await _context.Programari.AnyAsync(p => p.AngajatId == id.Value);
             var areDisponibilitati = await _context.DisponibilitatiAngajati.AnyAsync(d => d.AngajatId == id.Value);
@@ -57,7 +57,7 @@ namespace Proiect_Salon.Pages.Angajati
             {
                 ModelState.AddModelError("", "Nu poți șterge acest angajat deoarece are servicii/programări/disponibilități asociate.");
 
-                // reîncarcă angajatul pentru a putea afișa pagina din nou
+                
                 Angajat = await _context.Angajati
                     .AsNoTracking()
                     .FirstOrDefaultAsync(a => a.Id == id.Value);
@@ -65,7 +65,7 @@ namespace Proiect_Salon.Pages.Angajati
                 return Page();
             }
 
-            // 2) dacă nu are referințe, îl ștergi
+            
             var angajat = await _context.Angajati.FindAsync(id.Value);
             if (angajat == null)
                 return NotFound();

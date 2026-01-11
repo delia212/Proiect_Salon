@@ -6,8 +6,8 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
-using Proiect_Salon.Data;
-using Proiect_Salon.Models;
+using Proiect_Salon.Data.Data;
+using Proiect_Salon.Data.Models;
 using Microsoft.AspNetCore.Authorization;
 
 
@@ -18,9 +18,9 @@ namespace Proiect_Salon.Pages.Reviewuri
     [Authorize(Roles = "Admin")]
     public class EditModel : PageModel
     {
-        private readonly Proiect_Salon.Data.SalonContext _context;
+        private readonly ApplicationDbContext _context;
 
-        public EditModel(Proiect_Salon.Data.SalonContext context)
+        public EditModel(ApplicationDbContext context)
         {
             _context = context;
         }
@@ -45,8 +45,7 @@ namespace Proiect_Salon.Pages.Reviewuri
             return Page();
         }
 
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more information, see https://aka.ms/RazorPagesCRUD.
+      
         public async Task<IActionResult> OnPostAsync()
         {
             if (!ModelState.IsValid)

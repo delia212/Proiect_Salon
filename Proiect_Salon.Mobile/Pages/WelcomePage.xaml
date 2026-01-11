@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Proiect_Salon.Mobile.Pages.WelcomePage"
+    Title="Beauty Salon">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="16">
+
+            <Label Text="Beauty Salon"
+                   FontSize="32"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <Label Text="Bine ai venit! Conectează-te sau creează un cont ca să vezi servicii și să faci programări."
+                   FontSize="16"
+                   HorizontalTextAlignment="Center" />
+
+            <Button Text="Login"
+                    Clicked="OnLoginClicked" />
+
+            <Button Text="Register"
+                    Clicked="OnRegisterClicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

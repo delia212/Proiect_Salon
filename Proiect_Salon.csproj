@@ -6,6 +6,25 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
+  
+  <ItemGroup>
+    <Compile Remove="Proiect_Salon.Api\**\*.cs" />
+    <Compile Remove="Proiect_Salon.Data\**\*.cs" />
+    <Compile Remove="Proiect_Salon.Mobile\**\*.cs" />
+
+    <EmbeddedResource Remove="Proiect_Salon.Api\**\*" />
+    <EmbeddedResource Remove="Proiect_Salon.Data\**\*" />
+    <EmbeddedResource Remove="Proiect_Salon.Mobile\**\*" />
+
+    <Content Remove="Proiect_Salon.Api\**\*" />
+    <Content Remove="Proiect_Salon.Data\**\*" />
+    <Content Remove="Proiect_Salon.Mobile\**\*" />
+
+    <None Remove="Proiect_Salon.Api\**\*" />
+    <None Remove="Proiect_Salon.Data\**\*" />
+    <None Remove="Proiect_Salon.Mobile\**\*" />
+  </ItemGroup>
+
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.1" />
     <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="10.0.1" />
@@ -15,6 +34,10 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
     <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="10.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="Proiect_Salon.Data\Proiect_Salon.Data.csproj" />
   </ItemGroup>
 
 </Project>

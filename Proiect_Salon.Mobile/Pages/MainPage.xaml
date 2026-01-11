@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Proiect_Salon.Mobile.Pages.MainPage"
+    Title="Meniu">
+
+    <VerticalStackLayout Padding="24" Spacing="12">
+        <Label Text="Ești logat." FontSize="22" FontAttributes="Bold" />
+        <Label Text="Aici punem Servicii / Programările mele / Programare nouă (în pașii următori)." />
+    </VerticalStackLayout>
+</ContentPage>

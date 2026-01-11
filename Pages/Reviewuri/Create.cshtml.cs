@@ -5,17 +5,17 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
-using Proiect_Salon.Data;
-using Proiect_Salon.Models;
+using Proiect_Salon.Data.Data;
+using Proiect_Salon.Data.Models;
 
 namespace Proiect_Salon.Pages.Reviewuri
 {
     public class CreateModel : PageModel
     {
-        private readonly SalonContext _context;
+        private readonly ApplicationDbContext _context;
         private readonly UserManager<IdentityUser> _userManager;
 
-        public CreateModel(SalonContext context, UserManager<IdentityUser> userManager)
+        public CreateModel(ApplicationDbContext context, UserManager<IdentityUser> userManager)
         {
             _context = context;
             _userManager = userManager;
@@ -39,7 +39,7 @@ namespace Proiect_Salon.Pages.Reviewuri
 
         public async Task<IActionResult> OnGetAsync()
         {
-            // ✅ CLIENT: doar programările lui FINALIZATE și fără review
+            
             if (User.IsInRole("Client"))
             {
                 var clientId = await GetCurrentClientIdAsync();
@@ -63,7 +63,7 @@ namespace Proiect_Salon.Pages.Reviewuri
                 return Page();
             }
 
-            // ✅ ADMIN: doar programări FINALIZATE fără review (opțional, dar logic)
+            
             if (User.IsInRole("Admin"))
             {
                 var list = await _context.Programari
@@ -91,7 +91,7 @@ namespace Proiect_Salon.Pages.Reviewuri
         {
             if (!ModelState.IsValid)
             {
-                await OnGetAsync(); // reîncarcă dropdown
+                await OnGetAsync(); 
                 return Page();
             }
 
@@ -104,7 +104,7 @@ namespace Proiect_Salon.Pages.Reviewuri
 
             var userId = _userManager.GetUserId(User);
 
-            // 🔒 Clientul poate da review DOAR la programarea lui
+            // Clientul poate da review DOAR la programarea lui
             if (User.IsInRole("Client"))
             {
                 if (programare.Client.IdentityUserId != userId)
@@ -115,7 +115,7 @@ namespace Proiect_Salon.Pages.Reviewuri
                 return Forbid();
             }
 
-            // 🔒 Programarea trebuie să fie FINALIZATĂ
+            //Programarea trebuie să fie FINALIZATĂ
             if (programare.Status != StatusProgramare.Finalizata)
             {
                 ModelState.AddModelError("", "Poți lăsa review doar pentru programări finalizate.");
@@ -123,7 +123,7 @@ namespace Proiect_Salon.Pages.Reviewuri
                 return Page();
             }
 
-            // 🔒 O singură dată per programare
+            // O singură dată per programare
             var exists = await _context.Reviewuri
                 .AnyAsync(r => r.ProgramareId == programare.Id);
 

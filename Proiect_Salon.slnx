@@ -1,3 +1,8 @@
 <Solution>
+  <Project Path="Proiect_Salon.Api/Proiect_Salon.Api.csproj" Id="ddd6cf88-5011-4b47-8a9e-f403a384e016" />
   <Project Path="Proiect_Salon.csproj" />
+  <Project Path="Proiect_Salon.Data/Proiect_Salon.Data.csproj" Id="be6557fd-ae9e-412b-bf83-27338781f7b3" />
+  <Project Path="Proiect_Salon.Mobile/Proiect_Salon.Mobile.csproj" Id="4cfbc30b-0d2d-471e-b352-f9f5ede5035f">
+    <Deploy Solution="Debug|*" />
+  </Project>
 </Solution>

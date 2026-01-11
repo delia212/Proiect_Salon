@@ -4,17 +4,17 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
-using Proiect_Salon.Data;
-using Proiect_Salon.Models;
+using Proiect_Salon.Data.Data;
+using Proiect_Salon.Data.Models;
 
 namespace Proiect_Salon.Pages.Programari
 {
     public class DeleteModel : PageModel
     {
-        private readonly SalonContext _context;
+        private readonly ApplicationDbContext _context;
         private readonly UserManager<IdentityUser> _userManager;
 
-        public DeleteModel(SalonContext context, UserManager<IdentityUser> userManager)
+        public DeleteModel(ApplicationDbContext context, UserManager<IdentityUser> userManager)
         {
             _context = context;
             _userManager = userManager;
@@ -23,7 +23,7 @@ namespace Proiect_Salon.Pages.Programari
         [BindProperty]
         public Programare Programare { get; set; } = default!;
 
-        // ✅ HELPER: ia ClientId pentru userul logat
+        
         private async Task<int?> GetCurrentClientIdAsync()
         {
             var identityUserId = _userManager.GetUserId(User);
@@ -48,7 +48,7 @@ namespace Proiect_Salon.Pages.Programari
 
             if (prog == null) return NotFound();
 
-            // ✅ OWNER CHECK: clientul poate șterge doar programarea lui
+            
             if (User.IsInRole("Client"))
             {
                 var clientId = await GetCurrentClientIdAsync();
@@ -71,7 +71,7 @@ namespace Proiect_Salon.Pages.Programari
 
             if (programare == null) return NotFound();
 
-            // ✅ OWNER CHECK: clientul poate șterge doar programarea lui
+           
             if (User.IsInRole("Client"))
             {
                 var clientId = await GetCurrentClientIdAsync();
@@ -81,7 +81,7 @@ namespace Proiect_Salon.Pages.Programari
                     return Forbid();
             }
 
-            // ✅ Eliberează slotul dacă există
+            
             if (programare.DisponibilitateAngajatId.HasValue)
             {
                 var slot = await _context.DisponibilitatiAngajati

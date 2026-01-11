@@ -1,20 +1,21 @@
-﻿using System;
+﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.EntityFrameworkCore;
+using Proiect_Salon.Data.Data;
+using Proiect_Salon.Data.Data;
+using Proiect_Salon.Data.Models;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.EntityFrameworkCore;
-using Proiect_Salon.Data;
-using Proiect_Salon.Models;
 
 namespace Proiect_Salon.Pages.Categorii
 {
     public class DetailsModel : PageModel
     {
-        private readonly Proiect_Salon.Data.SalonContext _context;
+        private readonly ApplicationDbContext _context;
 
-        public DetailsModel(Proiect_Salon.Data.SalonContext context)
+        public DetailsModel(ApplicationDbContext context)
         {
             _context = context;
         }

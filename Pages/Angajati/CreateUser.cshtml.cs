@@ -5,17 +5,18 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
-using Proiect_Salon.Data;
+using Proiect_Salon.Data.Data;
+
 
 namespace Proiect_Salon.Pages.Angajati
 {
     [Authorize(Roles = "Admin")]
     public class CreateUserModel : PageModel
     {
-        private readonly SalonContext _context;
+        private readonly ApplicationDbContext _context;
         private readonly UserManager<IdentityUser> _userManager;
 
-        public CreateUserModel(SalonContext context, UserManager<IdentityUser> userManager)
+        public CreateUserModel(ApplicationDbContext context, UserManager<IdentityUser> userManager)
         {
             _context = context;
             _userManager = userManager;
@@ -61,18 +62,18 @@ namespace Proiect_Salon.Pages.Angajati
             if (!ModelState.IsValid)
                 return Page();
 
-            // 1) ia angajatul selectat
+            
             var angajat = await _context.Angajati.FirstOrDefaultAsync(a => a.Id == Input.AngajatId);
             if (angajat == null) return NotFound();
 
-            // dacă are deja cont
+            
             if (!string.IsNullOrWhiteSpace(angajat.IdentityUserId))
             {
                 ModelState.AddModelError("", "Acest angajat are deja cont asociat.");
                 return Page();
             }
 
-            // 2) creează user Identity
+            
             var user = new IdentityUser
             {
                 UserName = Input.Email,
@@ -89,11 +90,11 @@ namespace Proiect_Salon.Pages.Angajati
                 return Page();
             }
 
-            // 3) pune în rol Angajat
+            
             var roleRes = await _userManager.AddToRoleAsync(user, "Angajat");
             if (!roleRes.Succeeded)
             {
-                // rollback: ștergem user-ul dacă nu putem seta rolul
+                
                 await _userManager.DeleteAsync(user);
 
                 foreach (var e in roleRes.Errors)
@@ -102,7 +103,7 @@ namespace Proiect_Salon.Pages.Angajati
                 return Page();
             }
 
-            // 4) leagă angajat -> user
+            
             angajat.IdentityUserId = user.Id;
             await _context.SaveChangesAsync();
 
