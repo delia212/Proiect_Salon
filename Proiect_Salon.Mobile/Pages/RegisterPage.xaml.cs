@@ -35,23 +35,19 @@ public partial class RegisterPage : ContentPage
 
         try
         {
-            var ok = await _api.RegisterAsync(email, pass);
+            await _api.RegisterAsync(email, pass);
 
-            if (!ok)
-            {
-                ErrorLabel.Text = "Nu s-a putut crea contul. (Email deja folosit sau parolă invalidă)";
-                ErrorLabel.IsVisible = true;
-                return;
-            }
+            await DisplayAlert("OK", "Cont creat! Acum te poți loga.", "OK");
 
             ResultLabel.Text = "Cont creat! Acum te poți loga.";
             ResultLabel.IsVisible = true;
 
-            // opțional: te duce direct la login
             await Shell.Current.GoToAsync("//login");
         }
         catch (Exception ex)
         {
+            await DisplayAlert("Eroare Register", ex.Message, "OK");
+
             ErrorLabel.Text = "Eroare: " + ex.Message;
             ErrorLabel.IsVisible = true;
         }

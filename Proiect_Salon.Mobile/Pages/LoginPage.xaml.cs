@@ -31,20 +31,16 @@ public partial class LoginPage : ContentPage
 
         try
         {
-            var ok = await _api.LoginAsync(email, pass);
+            await _api.LoginAsync(email, pass);
 
-            if (!ok)
-            {
-                ErrorLabel.Text = "Login eșuat. Verifică datele.";
-                ErrorLabel.IsVisible = true;
-                return;
-            }
-
-            //După login intrăm în aplicația principală (TabBar)
+            // după login -> intri în aplicația principală
             Application.Current!.MainPage = new AppShell();
         }
         catch (Exception ex)
         {
+            // vezi eroarea reală aici
+            await DisplayAlert("Eroare Login", ex.Message, "OK");
+
             ErrorLabel.Text = "Eroare: " + ex.Message;
             ErrorLabel.IsVisible = true;
         }

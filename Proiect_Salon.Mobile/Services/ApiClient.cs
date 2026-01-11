@@ -12,10 +12,13 @@ public class ApiClient
     public ApiClient(HttpClient http)
     {
         _http = http;
-        _http.BaseAddress = new Uri(ApiConfig.BaseUrl);
+
+        // dacă nu e setat din MauiProgram, îl setăm aici (dublu-safe)
+        if (_http.BaseAddress == null)
+            _http.BaseAddress = new Uri(ApiConfig.BaseUrl);
     }
 
-   
+    // ---------------- TOKEN ----------------
     public Task<string?> GetTokenAsync()
         => SecureStorage.GetAsync(TokenKey);
 
@@ -40,7 +43,6 @@ public class ApiClient
 
     public async Task EnsureAuthHeaderAsync()
     {
-        
         if (_http.DefaultRequestHeaders.Authorization is not null)
             return;
 
@@ -52,47 +54,58 @@ public class ApiClient
             _http.DefaultRequestHeaders.Authorization = null;
     }
 
-    // AUTH 
-    public async Task<bool> RegisterAsync(string email, string password)
+    private static string BuildError(string prefix, HttpResponseMessage res, string body)
+        => $"{prefix}: {(int)res.StatusCode} {res.ReasonPhrase}\n{body}";
+
+    // ---------------- AUTH ----------------
+    public async Task RegisterAsync(string email, string password)
     {
+        // folosim exact aceleași DTO-uri ca în proiectul tău
         var res = await _http.PostAsJsonAsync("/api/Auth/register", new RegisterRequest(email, password));
-        return res.IsSuccessStatusCode;
+        var body = await res.Content.ReadAsStringAsync();
+
+        if (!res.IsSuccessStatusCode)
+            throw new Exception(BuildError("Register failed", res, body));
     }
 
-    public async Task<bool> LoginAsync(string email, string password)
+    public async Task LoginAsync(string email, string password)
     {
         var res = await _http.PostAsJsonAsync("/api/Auth/login", new LoginRequest(email, password));
-        if (!res.IsSuccessStatusCode) return false;
+        var body = await res.Content.ReadAsStringAsync();
+
+        if (!res.IsSuccessStatusCode)
+            throw new Exception(BuildError("Login failed", res, body));
 
         var data = await res.Content.ReadFromJsonAsync<AuthResponse>();
-        if (data?.Token is null || string.IsNullOrWhiteSpace(data.Token)) return false;
+
+        if (data?.Token is null || string.IsNullOrWhiteSpace(data.Token))
+            throw new Exception("Login failed: token lipsă în răspuns.");
 
         await SaveTokenAsync(data.Token);
-        return true;
     }
 
-    //  ANGAJATI 
+    // ---------------- ANGAJATI ----------------
     public async Task<List<AngajatDto>> GetAngajatiAsync()
     {
         return await _http.GetFromJsonAsync<List<AngajatDto>>("/api/Angajati")
                ?? new List<AngajatDto>();
     }
 
-    // SERVICII
+    // ---------------- SERVICII ----------------
     public async Task<List<ServiciuDto>> GetServiciiAsync()
     {
         return await _http.GetFromJsonAsync<List<ServiciuDto>>("/api/Servicii")
                ?? new List<ServiciuDto>();
     }
 
-    // DISPONIBILITATI
+    // ---------------- DISPONIBILITATI ----------------
     public async Task<List<DisponibilitateDto>> GetDisponibilitatiAsync()
     {
         return await _http.GetFromJsonAsync<List<DisponibilitateDto>>("/api/DisponibilitatiAngajati")
                ?? new List<DisponibilitateDto>();
     }
 
-    //PROGRAMARI
+    // ---------------- PROGRAMARI ----------------
     public async Task<List<ProgramareDto>> GetProgramariMeAsync()
     {
         await EnsureAuthHeaderAsync();
@@ -111,7 +124,7 @@ public class ApiClient
         return await res.Content.ReadFromJsonAsync<ProgramareDto>();
     }
 
-    // REVIEW 
+    // ---------------- REVIEW ----------------
     public async Task<ReviewDto?> CreateReviewAsync(CreateReviewRequest req)
     {
         await EnsureAuthHeaderAsync();
